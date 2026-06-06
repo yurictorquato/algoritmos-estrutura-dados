@@ -19,6 +19,10 @@ class Vehicle(ABC):
     def stop(self):
         """Apply the brakes."""
 
+    @abstractmethod
+    def change_gear(self, gear: int):
+        """Change to another gear."""
+
 
 class Driveble(Protocol):
     def start(self):
@@ -34,6 +38,15 @@ class Driveble(Protocol):
         """Apply the brakes."""
 
 
+class Geared(Protocol):
+    def change_gear(self, gear: int):
+        """Change to another gear."""
+
+
+class ManualTransmission(Driveble, Geared, Protocol):
+    """A vehicle with a manual transmission."""
+
+
 def drive(vehicle):
     vehicle.go()
     vehicle.start()
@@ -42,9 +55,17 @@ def drive(vehicle):
     vehicle.stop()
 
 
-def drive_protocol(vehicle):
+def drive_protocol(vehicle: Driveble):
     vehicle.go()
     vehicle.start()
+    vehicle.go()
+    vehicle.steer("right")
+    vehicle.stop()
+
+
+def drive_manual(vehicle: ManualTransmission):
+    vehicle.start()
+    vehicle.change_gear(1)
     vehicle.go()
     vehicle.steer("right")
     vehicle.stop()
