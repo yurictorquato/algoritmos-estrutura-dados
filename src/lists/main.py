@@ -15,18 +15,21 @@ def main() -> None:
     employee_list.add(john)
     employee_list.add(jane)
 
-    print(employee_list)
+    # print(employee_list)
+    #
+    # bill = Employee("Bill", "Brag")
+    # employee_list.add(bill)
+    #
+    # removed = employee_list.delete()
+    # print(removed == bill)
 
-    bill = Employee("Bill", "Brag")
-    employee_list.add(bill)
+    # current_node = employee_list.head
+    # while current_node is not None:
+    #     print(current_node.value)
+    #     current_node = current_node.next_node
 
-    removed = employee_list.delete()
-    print(removed == bill)
-
-    current_node = employee_list.head
-    while current_node is not None:
-        print(current_node.value)
-        current_node = current_node.next_node
+    for node in employee_list:
+        print(node)
 
 
 if __name__ == "__main__":
